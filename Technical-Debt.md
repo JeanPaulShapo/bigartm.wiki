@@ -1,5 +1,8 @@
 * Rename `cpp_client` binary -> `bigartm` (or `bigartm.exe` on Windows)
 * Consider protobuf as a requirement, not third-party code that shipped with BigARTM
-* Change `class` -> `namespace`
+* Change `class_id` -> `namespace`
 * Rename C-API calls: `ArtmRequestResultEx` -> `ArtmCopyRequestedObject`, `ArtmRequestResult` -> `ArtmCopyRequestedMessage`
-* Consider refactoring of the message `Batch`
+* Remove all obsolete C-API calls (check python/artm/wrapper/spec.py for the full list)
+* Consider refactoring of the message `Batch` (exclude Fields from Items)
+* Consider removing ModelConfig message
+* Consider removing all protobuf messages marked as obsolete in messages.proto
