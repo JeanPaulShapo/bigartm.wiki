@@ -2,7 +2,7 @@
 * Consider protobuf as a requirement, not third-party code that shipped with BigARTM
 * Change `class_id` -> `namespace`
 * Rename C-API calls: `ArtmRequestResultEx` -> `ArtmCopyRequestedObject`, `ArtmRequestResult` -> `ArtmCopyRequestedMessage`
-* Remove all obsolete C-API calls (check `python/artm/wrapper/spec.py` for the full list)
+* Remove all obsolete C-API calls (check [spec.py](https://github.com/bigartm/bigartm/blob/master/python/artm/wrapper/spec.py) for the full list)
 * Consider refactoring of the message `Batch` (exclude Fields from Items)
 * Consider removing `ModelConfig` message
 * Consider removing all protobuf messages marked as obsolete in `messages.proto`
