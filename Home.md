@@ -1,1 +1,4 @@
-Welcome to the bigartm wiki!
+Pages:
+- [Technical Debt](Technical-Debt)
+
+Refer to the [website](http://bigartm.org/) for more links.
