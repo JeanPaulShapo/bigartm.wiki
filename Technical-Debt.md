@@ -1,3 +1,4 @@
+### Public (aka affects API)
 * Rename `cpp_client` binary -> `bigartm` (or `bigartm.exe` on Windows)
 * Consider protobuf as a requirement, not third-party code that shipped with BigARTM
 * Change `class_id` -> `namespace`
@@ -6,3 +7,6 @@
 * Consider refactoring of the message `Batch` (exclude Fields from Items)
 * Consider removing `ModelConfig` message
 * Consider removing all protobuf messages marked as obsolete in `messages.proto`
+
+### Private (do not affect BigARTM APIs)
+* refactor C++ tests
