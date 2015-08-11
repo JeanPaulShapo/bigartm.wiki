@@ -1,4 +1,4 @@
-### Public (aka affects API)
+### Public debt (affects BigARTM APIs)
 * Rename `cpp_client` binary -> `bigartm` (or `bigartm.exe` on Windows)
 * Consider protobuf as a requirement, not third-party code that shipped with BigARTM
 * Change `class_id` -> `namespace`
