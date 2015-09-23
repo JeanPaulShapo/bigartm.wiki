@@ -8,6 +8,7 @@
 * Consider removing `ModelConfig` message
 * Consider removing all protobuf messages marked as obsolete in `messages.proto`
 * Consider renaming the protobuf fields with similar sence and different names (num_tokens and tokens_count for instance)
+* Remove ``GetThetaMatrixArgs.topic_index field``
 
 ### Private (do not affect BigARTM APIs)
 * refactor C++ tests
