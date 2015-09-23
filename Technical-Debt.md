@@ -1,5 +1,5 @@
 ### Public debt (affects BigARTM APIs)
-* Rename `cpp_client` binary -> `bigartm` (or `bigartm.exe` on Windows)
+* ~~Rename `cpp_client` binary -> `bigartm` (or `bigartm.exe` on Windows)~~
 * Consider protobuf as a requirement, not third-party code that shipped with BigARTM
 * Change `class_id` -> `namespace`
 * Rename C-API calls: `ArtmRequestResultEx` -> `ArtmCopyRequestedObject`, `ArtmRequestResult` -> `ArtmCopyRequestedMessage`
