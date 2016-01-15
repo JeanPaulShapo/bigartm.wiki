@@ -1,7 +1,8 @@
 ###  How to infer a model?
 ```
 import artm
-batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos', data_format='batches')
+batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos',
+                                        data_format='batches')
 
 model = artm.ARTM(num_topics=15,
                   scores=[artm.PerplexityScore(name='s1')],
