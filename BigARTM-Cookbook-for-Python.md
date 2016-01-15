@@ -1,17 +1,17 @@
 ###  How to infer a model?
 ```
 import artm
-data_path = r'D:\Datasets\kos'
-batch_vectorizer = artm.BatchVectorizer(data_path=data_path, data_format='batches')
+batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos', data_format='batches')
 
-model_artm = artm.ARTM(num_topics=15,
-                       scores=[artm.PerplexityScore(name='PerplexityScore')],
-                       regularizers=[artm.SmoothSparseThetaRegularizer(name='SparseTheta', tau=-0.15)])
+model = artm.ARTM(num_topics=15,
+                  scores=[artm.PerplexityScore(name='s1')],
+                  regularizers=[artm.SmoothSparseThetaRegularizer(name='r1', tau=-0.15)])
 
-model_artm.fit_offline(batch_vectorizer=batch_vectorizer,
+model.fit_offline(batch_vectorizer=batch_vectorizer,
                        num_collection_passes=3,
                        num_document_passes=5)
-print model_artm.score_tracker['PerplexityScore'].value
+
+print model.score_tracker['s1'].value
 ```
 
 ###  How to load a batch, modify it, and save it back to disk in Python?
