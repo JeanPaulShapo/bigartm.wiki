@@ -22,6 +22,7 @@ batch = artm.messages.Batch()
 batch_name = '3fd660d9-75e8-48fb-9410-20d734e4235a.batch'
 train_folder = 'D:\Datasets\kos'
 test_folder = 'D:\Datasets\kos_test'
+
 with open(os.path.join(train_folder, batch_name), "rb") as f:
     batch.ParseFromString(f.read())
 
