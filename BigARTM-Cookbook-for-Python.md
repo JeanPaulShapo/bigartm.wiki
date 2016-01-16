@@ -41,6 +41,7 @@ model.transform(test_batch_vectorizer)
 
 ### How to classify test batch by your own code (including smooth theta regularizer)
 ```
+import numpy as np
 def find_and_print_theta(batch, phi):
     for item in batch.item:
         field = item.field[0]
