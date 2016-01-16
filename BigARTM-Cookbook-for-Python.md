@@ -38,3 +38,31 @@ with open (os.path.join(test_folder, batch_name), "wb") as f:
 test_batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos_test')
 model.transform(test_batch_vectorizer)
 ```
+
+### How to classify test batch by your own code (including smooth theta regularizer)
+```
+def find_and_print_theta(batch, phi):
+    for item in batch.item:
+        field = item.field[0]
+        theta = np.ones((1, topic_size)) / topic_size
+        nd = sum(field.token_count)
+
+        for i in xrange(iterationForDocument):
+            ntd = np.zeros((1, topic_size))
+            for token_id, token_count in zip(field.token_id, field.token_count):
+                token = batch.token[token_id]
+
+                pwt = phi[token:token].values[0,:]
+
+                zw = sum(sum(theta * pwt))
+                if zw == 0:
+                    continue
+                a = token_count / zw
+                ntd = ntd + a * pwt
+
+            theta = theta * ntd
+            theta = theta + alpha
+            theta = np.maximum(theta, 0)
+            theta = theta / sum(sum(theta))
+        print theta
+```
