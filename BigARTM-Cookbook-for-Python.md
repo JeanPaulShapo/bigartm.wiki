@@ -46,19 +46,22 @@ def find_and_print_theta(batch, phi):
     for item in batch.item:
         field = item.field[0]
         theta = np.ones((1, topic_size)) / topic_size
-        nd = sum(field.token_count)
 
         for i in xrange(iterationForDocument):
             ntd = np.zeros((1, topic_size))
-            for token_id, token_count in zip(field.token_id, field.token_count):
+
+            # use field.token_count for old batches (if token_weight is empty)
+            for token_id, token_weight in zip(field.token_id, field.token_weight):
                 token = batch.token[token_id]
 
+                if token not in phi.index:
+                    continue
                 pwt = phi[token:token].values[0,:]
 
                 zw = sum(sum(theta * pwt))
                 if zw == 0:
                     continue
-                a = token_count / zw
+                a = token_weight / zw
                 ntd = ntd + a * pwt
 
             theta = theta * ntd
