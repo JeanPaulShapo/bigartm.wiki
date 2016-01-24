@@ -1,0 +1,1 @@
+This pages describes all regularizers available in BigARTM
