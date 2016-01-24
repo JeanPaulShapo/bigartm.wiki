@@ -1,12 +1,7 @@
 Batch
 =====
 
-`Batch` is an internal BigARTM's representation of the input data. Each batch contains one or more documents (`Items`),
-typically between 100 and 10000 items per batch. 
-
-Each batch is stored in a separate file on disk.
-
-To represent items efficiently each Batch contains a list of all distinct words (`Tokens`) that occur across all items from the batch. Then in the item it is enough to enumerate the indices from `Batch.token` field.
+`Batch` is an internal BigARTM's representation of the input data.
 ```
 message Batch {
   repeated Item item = 1;
@@ -15,10 +10,7 @@ message Batch {
   repeated string class_id = 4;
   optional string description = 5;
 }
-```
 
-where `Item` represents a single document from your collection, and is defined by the following message:
-```
 message Item {
   optional int32 id = 1;
   optional string title = 2;
@@ -26,6 +18,10 @@ message Item {
   repeated float token_weight = 4;
 }
 ```
+
+Each batch contains one or more documents (`Items`), typically between 100 and 10000 items per batch. To represent items efficiently each Batch contains a list of all distinct words (`Tokens`) that occur across all items from the batch. Then in the item it is enough to enumerate the indices from `Batch.token` field.
+
+Each batch is stored in a separate file on disk as serialized Protobuf message. There are APIs that allow BigARTM to stream batches from disk, and also APIs that can load batches into memory once to perform multiple scans.
 
 class_id
 ========
