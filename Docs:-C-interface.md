@@ -27,7 +27,8 @@ int ArtmDisposeBatch(int master_id, const char* batch_name);
 int ArtmInitializeModel(int master_id, int length, const char* args);
 int ArtmExportModel(int master_id, int length, const char* args);
 int ArtmImportModel(int master_id, int length, const char* args);
-int ArtmAttachModel(int master_id, int length, const char* args, int address_length, char* address);
+int ArtmAttachModel(int master_id, int length, const char* args,
+                    int address_length, char* address);
 
 int ArtmRequestProcessBatches(int master_id, int length, const char* args);
 int ArtmRequestProcessBatchesExternal(int master_id, int length, const char* args);
