@@ -49,7 +49,8 @@ int ArtmRequestTopicModelExternal(int master_id, int length, const char* args);
 int ArtmRequestScore(int master_id, int length, const char* args);
 int ArtmRequestMasterComponentInfo(int master_id, int length, const char* args);
 int ArtmCopyRequestResult(int length, char* address);
-int ArtmCopyRequestResultEx(int length, char* address, int args_length, const char* args);
+int ArtmCopyRequestResultEx(int length, char* address,
+                            int args_length, const char* args);
 
 int ArtmAwaitOperation(int operation_id, int length, const char* args);
 
