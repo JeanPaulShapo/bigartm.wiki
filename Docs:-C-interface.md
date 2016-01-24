@@ -1,9 +1,6 @@
 This pages describes low-level API of BigARTM, exposed via `extern C` methods.
 
 ```
-int ArtmCreateMasterComponent(int length, const char* args);
-int ArtmDuplicateMasterComponent(int master_id, int length, const char* args);
-int ArtmReconfigureMasterComponent(int master_id, int length, const char* args);
 int ArtmCreateMasterModel(int length, const char* args);
 int ArtmReconfigureMasterModel(int master_id, int length, const char* args);
 int ArtmDisposeMasterComponent(int master_id);
@@ -30,12 +27,6 @@ int ArtmImportModel(int master_id, int length, const char* args);
 int ArtmAttachModel(int master_id, int length, const char* args,
                     int address_length, char* address);
 
-int ArtmRequestProcessBatches(int master_id, int length, const char* args);
-int ArtmRequestProcessBatchesExternal(int master_id, int length, const char* args);
-int ArtmAsyncProcessBatches(int master_id, int length, const char* args);
-int ArtmMergeModel(int master_id, int length, const char* args);
-int ArtmRegularizeModel(int master_id, int length, const char* args);
-int ArtmNormalizeModel(int master_id, int length, const char* args);
 
 int ArtmFitOfflineMasterModel(int master_id, int lenght, const char* args);
 int ArtmFitOnlineMasterModel(int master_id, int lenght, const char* args);
@@ -52,7 +43,23 @@ int ArtmCopyRequestResult(int length, char* address);
 int ArtmCopyRequestResultEx(int length, char* address,
                             int args_length, const char* args);
 
-int ArtmAwaitOperation(int operation_id, int length, const char* args);
-
 const char* ArtmGetLastErrorMessage();
+```
+
+Undocumented functionality
+==========================
+
+```
+int ArtmCreateMasterComponent(int length, const char* args);
+int ArtmDuplicateMasterComponent(int master_id, int length, const char* args);
+int ArtmReconfigureMasterComponent(int master_id, int length, const char* args);
+
+int ArtmRequestProcessBatches(int master_id, int length, const char* args);
+int ArtmRequestProcessBatchesExternal(int master_id, int length, const char* args);
+int ArtmAsyncProcessBatches(int master_id, int length, const char* args);
+int ArtmMergeModel(int master_id, int length, const char* args);
+int ArtmRegularizeModel(int master_id, int length, const char* args);
+int ArtmNormalizeModel(int master_id, int length, const char* args);
+
+int ArtmAwaitOperation(int operation_id, int length, const char* args);
 ```
