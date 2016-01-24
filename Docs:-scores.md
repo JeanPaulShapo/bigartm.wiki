@@ -1,0 +1,1 @@
+This page describes all scores, available in BigARTM
