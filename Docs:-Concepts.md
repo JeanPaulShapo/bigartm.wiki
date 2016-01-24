@@ -21,7 +21,6 @@ message Item {
 }
 ```
 
-Fields `Item.
 `Item.id` is an optional identifier of an item, `Item.title` is an optional title of an item (optional field).
 
 `Item.token_id` and `Item.token_weight` are repeated fields of the same length that give the number of occurrences of all terms in the item.
