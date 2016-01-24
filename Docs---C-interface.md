@@ -1,0 +1,1 @@
+This pages describes low-level API of BigARTM, exposed via `extern C` methods.
