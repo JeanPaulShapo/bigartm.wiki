@@ -1,7 +1,7 @@
 Batch
 =====
 
-`Batch` is an internal BigARTM's representation of the input data. Each batch contains one or more documents (`Items`), plus a list of all distinct words (`Tokens`) that occur within the batch. This is done for performance reasons, to avoid duplicating the actual string token in each item.
+`Batch` is an internal BigARTM's representation of the input data. Each batch contains one or more documents (`Items`), plus a list of all distinct words (`Tokens`) that occur within the batch. This is done for performance reasons, to avoid duplicating the actual string token in each item. Each `Item` is always persisted as a part a certain batch, so in the item it is enough to enumerate the indices from `Batch.token` field.
 
 ```
 message Batch {
