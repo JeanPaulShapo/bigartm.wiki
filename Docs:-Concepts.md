@@ -1,7 +1,9 @@
 Batch
 =====
 
-`Batch` is an internal BigARTM's representation of the input data.
+`Batch` is an internal BigARTM's representation of the input data. Each batch contains one or more documents (`Items`), typically between 100 and 10000 items per batch. An easy way to create batches is to prepare a textual input in one of BigARTM [formats](http://docs.bigartm.org/en/latest/formats.html), and then use an `ArtmParseCollection` to convert it into batches. Input formats assume that the original collection is already tokenized, lemmatized, cleaned from non-textual artifacts, etc. A good examples of the input data can be found on [Downloads](http://docs.bigartm.org/en/latest/download.html) page.
+
+It is also possible to generate batches manually, save and load them from disk. The batch is defined by the following Protobuf message:
 ```
 message Batch {
   repeated Item item = 1;
@@ -19,9 +21,18 @@ message Item {
 }
 ```
 
-Each batch contains one or more documents (`Items`), typically between 100 and 10000 items per batch. To represent items efficiently each Batch contains a list of all distinct words (`Tokens`) that occur across all items from the batch. Then in the item it is enough to enumerate the indices from `Batch.token` field.
+Fields `Item.
+`Item.id` is an optional identifier of an item, `Item.title` is an optional title of an item (optional field).
 
-Each batch is stored in a separate file on disk as serialized Protobuf message. There are APIs that allow BigARTM to stream batches from disk, and also APIs that can load batches into memory once to perform multiple scans.
+`Item.token_id` and `Item.token_weight` are repeated fields of the same length that give the number of occurrences of all terms in the item.
+
+The input data typically comes in Bag-of-word representation, for example as a set of triples `doc_id, word_id, tf`, where `doc_id` is an ID of the document, `word_id` is an id of a term from the document, and `tf` is the number of occurrences of the term in the document.
+
+The format described above represents each term as a assume that there is a global dictionary, 
+To represent items efficiently each Batch contains a list of all distinct words (`Tokens`) that occur across all items from the batch. Then in the item it is enough to enumerate the indices from `Batch.token` field.
+
+
+. There are APIs that allow BigARTM to stream batches from disk, and also APIs that can load batches into memory once to perform multiple scans.
 
 class_id
 ========
