@@ -25,13 +25,13 @@ message Item {
 
 `Item.token_id` and `Item.token_weight` are repeated fields of the same length that give the number of occurrences of all terms in the item.
 
-The input data typically comes in Bag-of-word representation, for example as a set of triples `doc_id, word_id, tf`, where `doc_id` is an ID of the document, `word_id` is an id of a term from the document, and `tf` is the number of occurrences of the term in the document.
+The input data typically comes in Bag-of-word representation, for example as a set of triples `doc_id, word_id, tf`, where `doc_id` is an ID of the document, `word_id` is an id of a term from the document, and `tf` is the number of occurrences of the term in the document. Such triples assume that there is a global dictionary, which is not always the case - for example when crawling web content or when doing a map-reduce job to process a set of text files it might be necessary to generate a batch just based on a set of documents. To achieve this (and also for performance reasons) each Batch allows user to specify a list of all distinct words (`Tokens`) that occur across all items from the batch. Then in the item it is enough to enumerate the indices from `Batch.token` field.
 
-The format described above represents each term as a assume that there is a global dictionary, 
-To represent items efficiently each Batch contains a list of all distinct words (`Tokens`) that occur across all items from the batch. Then in the item it is enough to enumerate the indices from `Batch.token` field.
+There are APIs that allow BigARTM to stream batches from disk, and also APIs that can load batches into memory once to perform multiple scans.
 
+However, in some scenarios users indeed have a global dictionary at the point where they generate batches. The don't want to replicate the global dictionary across all batches, nor they would like to write code that find a set of all distinct tokens present in the batch and re-index them according to batch dictionary. Ideally the users would like to put token IDs from the global dictionary into  Batch.Item.Field.token_id , and keep field Batch.token empty. Then the global dictionary can be deployed via ArtmCreateDictionary / ArtmInitializeModel, and BigARTM should treat all batches as if their  Batch.token  field matches with  DictionaryData.token .
 
-. There are APIs that allow BigARTM to stream batches from disk, and also APIs that can load batches into memory once to perform multiple scans.
+Such batches will have limited usage (for example they must be rejected in ArtmGatherDictionary operation). The fix does some cheating - whenever it sees an empty  Batch.token  it populates it with the entire dictionary. This is not good for performance, but we will improve this later after cleaning up the code in  processor.cc .
 
 class_id
 ========
