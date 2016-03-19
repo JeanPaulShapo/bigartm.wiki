@@ -35,4 +35,8 @@ Yes, it is. In the core it is exposed in `FitOnlineMasterModelArgs.batch_weight`
 
 On Windows log files are written to you working folder (for example, the one where you launched `ipython notebook`). A straightforward way to find this out is to install free `procmon` utility from Sysinternals suite, and monitor process activity.
 On Linux logs are also written to you working folder, perhaps to `~` or `~/.`.
+It is possible to configure logging behaviour by calling `ArtmConfigureLogging` API with `ConfigureLoggingArgs` message.
+This call must happen before any other calls to the other APIs, because some of the APIs will initialize logging by themselves. Only the first call to `ArtmConfigureLogging` can set logging directory. After that log dir remains unchanged. Any other parameter of the logging system can be changed at any point at runtime.
+
+
 
