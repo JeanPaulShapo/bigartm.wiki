@@ -27,4 +27,12 @@ p(t|w,d)  are currently available via  ARTM.transform(batch_vectorizer, theta_ma
 In the core of the library there is also a 'sparse_ptdw' mode which retrieves only the  p(t|w,d')  elements above certain threshold. However, this option is not exposed in python API yet. In the core the call with  sparse_ptdw  option should return a protobuf message  ThetaMatrix  containing  topic_index  field, described here:
 http://docs.bigartm.org/en/stable/ref/messages.html#ThetaMatrix.topic_index
 
-###
+### Is it possible to give a different weight to each batch?
+
+Yes, it is. In the core it is exposed in `FitOnlineMasterModelArgs.batch_weight` field. In the python it goes to data_weight` argument of the `BatchVectorizer` constructor.
+
+### Where can I find logs?
+
+On Windows log files are written to you working folder (for example, the one where you launched `ipython notebook`). A straightforward way to find this out is to install free `procmon` utility from Sysinternals suite, and monitor process activity.
+On Linux logs are also written to you working folder, perhaps to `~` or `~/.`.
+
