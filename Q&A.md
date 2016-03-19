@@ -38,5 +38,10 @@ On Linux logs are also written to you working folder, perhaps to `~` or `~/.`.
 It is possible to configure logging behaviour by calling `ArtmConfigureLogging` API with `ConfigureLoggingArgs` message.
 This call must happen before any other calls to the other APIs, because some of the APIs will initialize logging by themselves. Only the first call to `ArtmConfigureLogging` can set logging directory. After that log dir remains unchanged. Any other parameter of the logging system can be changed at any point at runtime.
 
+### Why do I need to specify `InitializeModelArgs.model_name` even though I set `MasterModelConfig.pwt_name`?
+
+In fact you don't have to do this -- BigARTM will fall back to `MasterModelConfig.pwt_name` if `InitializeModelArgs.model_name` is not set. Same logic applies to many other places where you find `model_name` argument (ex: `ArtmOverwriteTopicModel`, `ScoreConfig.model_name`). `InitializeModelArgs.topic_name` will default to `MasterModelConfig.topic_name`. Also, an empty `FitOfflineMasterModelArgs.batch` imply that the processing will be done across all in-memory batches imported via `ArtmImportBatches` call.
 
 
+
+* `Overwrite.model_name` 
