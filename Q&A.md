@@ -4,7 +4,7 @@
 
 ### How to use ScoreTracker efficiently?
 
-The advice from [#503(https://github.com/bigartm/bigartm/issues/503) is not to call
+The advice from [#503](https://github.com/bigartm/bigartm/issues/503) is not to call
 ```
 tokens = model.score_tracker['Top100Tokens'].last_tokens[topic_name]
 ```
