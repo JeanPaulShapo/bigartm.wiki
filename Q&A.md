@@ -64,3 +64,10 @@ Note that current implementation has certain issues, related to what operations 
 The method accepts an instance of `messages_pb2.TopicModel` protobuf message that contains all the values. See [here](http://docs.bigartm.org/en/stable/ref/messages.html#topicmodel) for a somewhat obsolete but still relevant description of the `TopicModel` protobuf message.
 
 Note that protobuf messages are limited to `2 GB`. If you initialize large dense matrices then the first option (attach to numpy matrix) may be a better solution. For small matrices the second option might be more straightforward.
+
+Why I see `Error in perplexity dictionary` warning?
+===================================================
+Refer to #520 if you get the following warning message (or similar).
+```
+I0408 00:41:54.154950  5248 perplexity.cc:124] Error in perplexity dictionary for token CHRYSLER, class @default_class. Verify that that token exists in the dictionary and it's value > 0. Document unigram model will be used for this token.
+```
