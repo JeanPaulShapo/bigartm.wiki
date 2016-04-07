@@ -4,7 +4,7 @@
 
 ### How to use ScoreTracker efficiently?
 
-The advice from #503 is not to call
+The advice from [#503(https://github.com/bigartm/bigartm/issues/503) is not to call
 ```
 tokens = model.score_tracker['Top100Tokens'].last_tokens[topic_name]
 ```
@@ -67,7 +67,7 @@ Note that protobuf messages are limited to `2 GB`. If you initialize large dense
 
 Why I see `Error in perplexity dictionary` warning?
 ===================================================
-Refer to #520 if you get the following warning message (or similar).
+Refer to [#520(https://github.com/bigartm/bigartm/issues/520) if you get the following warning message (or similar).
 ```
 I0408 00:41:54.154950  5248 perplexity.cc:124] Error in perplexity dictionary for token CHRYSLER, class @default_class. Verify that that token exists in the dictionary and it's value > 0. Document unigram model will be used for this token.
 ```
