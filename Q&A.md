@@ -52,13 +52,15 @@ How to initialize `Phi` matrix with custom (non-random) values
 Currently there are two ways of custom initialization for `Phi` matrix. 
 Both methods are internal, but we encourage everyone to try them and report any issues. 
 
-1. First option is to initialize `Phi` matrix as usual, and then *attach* it to a numpy matrix via a special API (see below). This means that BigARTM will copy all values into the numpy matrix, and dispose the internal data structure responsible for `Phi` matrix. During `ARTM.fit_offline` or `ARTM.fit_online` BigARTM will read values from the numpy matrix. You may provide custom initial values by writing them directly into the numpy matrix.
+**First option** is to initialize `Phi` matrix as usual, and then *attach* it to a numpy matrix via a special API (see below). This means that BigARTM will copy all values into the numpy matrix, and dispose the internal data structure responsible for `Phi` matrix. During `ARTM.fit_offline` or `ARTM.fit_online` BigARTM will read values from the numpy matrix. You may provide custom initial values by writing them directly into the numpy matrix.
 
 The API to attach matrix is [`ARTM.master.attach_model`](http://docs.bigartm.org/en/master/python_interface/master_component.html#artm.MasterComponent.attach_model
 ). Normally you should pass in the `ARTM.model_pwt` (which gives the internal name of the `p(w|t)` matrix). As a result the API returns a pair of `messages_pb2.TopicModel` (protobuf message) and the numpy matrix. The `TopicModel` message is defined in [`messages.proto`](https://github.com/bigartm/bigartm/blob/master/src/artm/messages.proto), and it returns meta-information about the Phi matrix (particularly it lists all tokens, their `class_id`s, and the names of the topics). The second value gives the attached numpy matrix. 
 
 Note that current implementation has certain issues, related to what operations can break the attachment. Some operations like `ArtmMergeTopicModel` may change the list of topics or the list of tokens. This naturally breaks the attachment, and restores the internal data structure that holds `p(w|t)` values. Most operations, however, does not change the layout of the matrix. Nevertheless such operations can still break the attachment. You may use `ARTM.info` call to verify whether the matrix is attached or not.
 
-2. Second option is to use `ARTM._lib.ArtmOverwriteTopicModel`. This method may be called instead of `ARTM.initialize`. In this case it `ArtmOverwriteTopicModel` will create a new `p(w|t)` matrix instead of overwriting values in the existing matrix.
+**Second option** is to use `ARTM._lib.ArtmOverwriteTopicModel`. This method may be called instead of `ARTM.initialize`. In this case it `ArtmOverwriteTopicModel` will create a new `p(w|t)` matrix instead of overwriting values in the existing matrix.
 
 The method accepts an instance of `messages_pb2.TopicModel` protobuf message that contains all the values. See [here](http://docs.bigartm.org/en/stable/ref/messages.html#topicmodel) for a somewhat obsolete but still relevant description of the `TopicModel` protobuf message.
+
+Note that protobuf messages are limited to `2 GB`. If you initialize large dense matrices then the first option (attach to numpy matrix) may be a better solution. For small matrices the second option might be more straightforward.
