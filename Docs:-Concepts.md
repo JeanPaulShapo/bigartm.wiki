@@ -23,7 +23,7 @@ message Item {
 
 `Item.id` is an optional identifier of an item, `Item.title` is an optional title of an item (optional field).
 
-`Item.token_id` and `Item.token_weight` are repeated fields of the same length that give the number of occurrences of all terms in the item.
+`Item.token_id` and `Item.token_weight` are repeated fields of the same length that give the number of occurrences of all terms in the item. `Item.token_id` must be zero-based.
 
 The input data typically comes in Bag-of-word representation, for example as a set of triples `doc_id, word_id, tf`, where `doc_id` is an ID of the document, `word_id` is an id of a term from the document, and `tf` is the number of occurrences of the term in the document. Such triples assume that there is a global dictionary, which is not always the case - for example when crawling web content or when doing a map-reduce job to process a set of text files it might be necessary to generate a batch just based on a set of documents. To achieve this (and also for performance reasons) each Batch allows user to specify a list of all distinct words (`Tokens`) that occur across all items from the batch. Then in the item it is enough to enumerate the indices from `Batch.token` field.
 
