@@ -70,3 +70,21 @@ def find_and_print_theta(batch, phi):
             theta = theta / sum(sum(theta))
         print theta
 ```
+
+How to input batches via memory?
+================================
+* Батчи загружаются в библиотеку с помощью метода `ImportBatches`. Он принимает сообщение `ImprotBatchesArgs`, которое просто перечисляет все батчи, которые нужно загрузить. Можно загружать батчи по одному или по несколько штук за раз - в моем примере они загружаются по одному.
+* Батчи идентифицируются своими `batch.id`. Их нужно передать методу `ARTM.fit_offline` как будто бы эти `id` --- это пути к батчам. В python-интерфейсе это не предусмотрено, но можно обмануть `BatchVectorizer` -- т.е. очистить его `_batch_list`, и руками указать там нужный нам список идентификаторов батчей. Заодно нужно очистить `batch_vectorizer._weights`, или указать там вектор весов батчей.
+
+```
+model = artm.ARTM(...)
+batch_vectorizer = artm.BatchVectorizer(...)   // use whatever settings here - we'll hack it later
+batch_vectorizer._batches_list = []
+batch_vectorizer._weights = None
+for my_batch in my_batches:
+   import_batches_args = artm.messages_pb2.ImportBatchesArgs
+   import_batches_args.batch.append(my_batch)
+   batch_vectorizer._batches_list += my_batch.id()
+   model.master.ImportBatches(import_batches_args)
+model.fit_offline(batch_vectorizer)
+```
