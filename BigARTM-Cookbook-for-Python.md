@@ -78,9 +78,12 @@ How to input batches via memory?
 
 ```
 model = artm.ARTM(...)
-batch_vectorizer = artm.BatchVectorizer(...)   // use whatever settings here - we'll hack it later
+
+// use whatever settings for batch vectorizer - we'll hack it later
+batch_vectorizer = artm.BatchVectorizer(...) 
 batch_vectorizer._batches_list = []
 batch_vectorizer._weights = None
+
 for my_batch in my_batches:
    import_batches_args = artm.messages_pb2.ImportBatchesArgs
    import_batches_args.batch.append(my_batch)
