@@ -88,7 +88,7 @@ If this looks like magic, remember the following rules:
 * Each ARTM model has its own cache for cumulative scores, scores history (aka `score_tracker`) and theta matrix.
 * The cache for scores only store cumulative scores (e.g. only scores that depend on theta matrix). Examples are: perplexity or ThetaMatrixSparsity. 
 * `score_tracker` contains the history for all scores (including non-cumulative scores).
-* Scores can be retrieved from the cache by `ARTM.get_score()`. This method can be also used to calculate a non-cumulative score for a given version of Phi matrix.
+* Scores can be retrieved from the cache by `ARTM.get_score()`. This method can be also used to calculate a non-cumulative score for the current version of the Phi matrix.
 * Score cache is reset at the beginning of `fit_offline`, `fit_online` and `transform` methods. As a result, `get_score` will always return the score calculated during the last call to `fit_offline`, `fit_online` or `transform`. For `fit_online` the score produced by `get_score` will be accumulated across all batches passed to `fit_online`.
 * Score tracker is updated by `fit_offline` (adds one extra point) and `fit_online` (adds multiple points - as many as there were synchronizations). `transform` never adds points to `score_tracker`. 
 * Score tracker is never reset automatically. To reset the cache manually call `ARTM.master.clear_score_array_cache`. 
