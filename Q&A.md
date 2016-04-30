@@ -80,7 +80,8 @@ Use the following code:
 # create score if you haven't do so yet
 model.scores.add(artm.PerplexityScore(name='perplexity'))
 
-# apply `transform` to process the held-out sample; don't create theta matrix to save memory 
+# apply `transform` to process the held-out sample;
+# don't create theta matrix to save memory 
 model.transform(batch_vectorizer=your_heldout_sample, theta_matrix_type=None)
 
 # retrieve score with get_score(score_name)
