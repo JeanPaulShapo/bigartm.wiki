@@ -71,3 +71,28 @@ Refer to [#520](https://github.com/bigartm/bigartm/issues/520) if you get the fo
 ```
 I0408 00:41:54.154950  5248 perplexity.cc:124] Error in perplexity dictionary for token CHRYSLER, class @default_class. Verify that that token exists in the dictionary and it's value > 0. Document unigram model will be used for this token.
 ```
+
+How to calculate perplexity on held-out sample?
+===============================================
+
+Use the following code:
+```
+model.scores.add(artm.PerplexityScore(name='perplexity'))  # if you haven't created the score yet
+model.transform(batch_vectorizer=your_heldout_sample, theta_matrix_type=None)
+perplexity = model.get_score('perplexity')
+```
+
+This code applies the `transform` function, and then retrieves the score directly (without score tracker).
+If this looks like magic, remember the following rules:
+
+* Each ARTM model has its own cache for cumulative scores, scores history (aka `score_tracker`) and theta matrix.
+* The cache for scores only store cumulative scores (e.g. only scores that depend on theta matrix). Examples are: perplexity or ThetaMatrixSparsity. 
+* `score_tracker` contains the history for all scores (including non-cumulative scores).
+* Scores can be retrieved from the cache by `ARTM.get_score()`. This method can be also used to calculate a non-cumulative score for a given version of Phi matrix.
+* Score cache is reset at the beginning of `fit_offline`, `fit_online` and `transform` methods. As a result, `get_score` will always return the score calculated during the last call to `fit_offline`, `fit_online` or `transform`. For `fit_online` the score produced by `get_score` will be accumulated across all batches passed to `fit_online`.
+* Score tracker is updated by `fit_offline` (adds one extra point) and `fit_online` (adds multiple points - as many as there were synchronizations). `transform` never adds points to `score_tracker`. 
+* Score tracker is never reset automatically. To reset the cache manually call `ARTM.master.clear_score_array_cache`. 
+* Theta matrix cache is updated by `fit_offline`, `fit_online` and `transform` methods. The cache contains one entry per batch. If batch with the same `batch.id` already exist in the cache the entry will be overwritten by a new theta matrix (for that batch).
+* Theta matrix cache is reset at the beginning of `transform` method when `transform` is called with `theta_matrix_type=Cache`. This is the only case when theta cache is reset --- all other `transform` calls, as well as calls to `fit_offline` / `fit_online` do not reset theta matrix cache.
+* User may reset theta matrix cache by calling `ARTM.remove_theta()`. 
+* User may also reset score cache by calling `ARTM.master.clear_score_cache` (however I can't see any scenario when this can be useful)
