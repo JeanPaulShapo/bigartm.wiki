@@ -77,13 +77,17 @@ How to calculate perplexity on held-out sample?
 
 Use the following code:
 ```
-model.scores.add(artm.PerplexityScore(name='perplexity'))  # if you haven't created the score yet
+# create score if you haven't do so yet
+model.scores.add(artm.PerplexityScore(name='perplexity'))
+
+# apply `transform` to process the held-out sample; don't create theta matrix to save memory 
 model.transform(batch_vectorizer=your_heldout_sample, theta_matrix_type=None)
+
+# retrieve score with get_score(score_name)
 perplexity = model.get_score('perplexity')
 ```
 
-This code applies the `transform` function, and then retrieves the score directly (without score tracker).
-If this looks like magic, remember the following rules:
+If the code above looks like magic, remember the following rules:
 
 * Each ARTM model has its own cache for cumulative scores, scores history (aka `score_tracker`) and theta matrix.
 * The cache for scores only store cumulative scores (e.g. only scores that depend on theta matrix). Examples are: perplexity or ThetaMatrixSparsity. 
