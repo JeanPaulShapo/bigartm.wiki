@@ -90,7 +90,7 @@ perplexity = model.get_score('perplexity')
 
 If the code above looks like magic, remember the following rules:
 
-* Each ARTM model has its own cache for cumulative scores, scores history (aka `score_tracker`) and theta matrix.
+* Each ARTM model has its three separate caches:  one for cumulative scores, another for scores history (aka `score_tracker`) and a third one for caching theta matrix.
 * The cache for scores only store cumulative scores (e.g. only scores that depend on theta matrix). Examples are: perplexity or ThetaMatrixSparsity. 
 * `score_tracker` contains the history for all scores (including non-cumulative scores).
 * Scores can be retrieved from the cache by `ARTM.get_score()`. This method can be also used to calculate a non-cumulative score for the current version of the Phi matrix.
