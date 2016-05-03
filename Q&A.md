@@ -101,3 +101,12 @@ If the code above looks like magic, remember the following rules:
 * Theta matrix cache is reset at the beginning of `transform` method when `transform` is called with `theta_matrix_type=Cache`. This is the only case when theta cache is reset --- all other `transform` calls, as well as calls to `fit_offline` / `fit_online` do not reset theta matrix cache.
 * User may reset theta matrix cache by calling `ARTM.remove_theta()`. 
 * User may also reset score cache by calling `ARTM.master.clear_score_cache` (however I can't see any scenario when this can be useful)
+
+
+Confusion in terminology
+========================
+
+BigARTM hasn't fully establish its terminology. For example:
+
+* `cumulative scores` and `phi scores` refers to the same thing; `non-cumulative scores` and `theta scores`
+* `modality` vs `namespace` vs `class_id`
