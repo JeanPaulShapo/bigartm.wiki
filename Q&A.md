@@ -110,3 +110,4 @@ BigARTM hasn't fully establish its terminology. For example:
 
 * `cumulative scores` and `phi scores` refers to the same thing; `non-cumulative scores` and `theta scores`
 * `modality` vs `namespace` vs `class_id`
+* `score_tracker` vs `score tracking functionality` vs `score array`
