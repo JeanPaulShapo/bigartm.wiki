@@ -1,8 +1,8 @@
 ### Public debt (affects BigARTM APIs)
-* ~~Rename `cpp_client` binary -> `bigartm` (or `bigartm.exe` on Windows)~~
 * Consider protobuf as a requirement, not third-party code that shipped with BigARTM
-* ~~Change `class_id` -> `namespace`~~ (will not be done)
 * Rename C-API calls: `ArtmRequestResultEx` -> `ArtmCopyRequestedObject`, `ArtmRequestResult` -> `ArtmCopyRequestedMessage`
+* ~~Rename `cpp_client` binary -> `bigartm` (or `bigartm.exe` on Windows)~~
+* ~~Change `class_id` -> `namespace`~~ (will not be done)
 * ~~Remove all obsolete C-API calls (check [spec.py](https://github.com/bigartm/bigartm/blob/master/python/artm/wrapper/spec.py) for the full list)~~
 * ~~Consider refactoring of the message `Batch` (exclude Fields from Items)~~
 * ~~Consider removing `ModelConfig` message~~
