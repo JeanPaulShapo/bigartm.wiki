@@ -1,5 +1,5 @@
 ###  How to infer a model?
-```
+```python
 import artm
 batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos',
                                         data_format='batches')
@@ -17,7 +17,7 @@ print model.score_tracker['s1'].value
 
 ###  How to load a batch, modify it, and save it back to disk in Python?
 
-```
+```python
 batch = artm.messages.Batch()
 batch_name = '3fd660d9-75e8-48fb-9410-20d734e4235a.batch'
 train_folder = 'D:\Datasets\kos'
@@ -35,7 +35,7 @@ with open (os.path.join(test_folder, batch_name), "wb") as f:
 
 ### How to get n_dw from the batch?
 See [here](<https://github.com/bigartm/bigartm/wiki/Docs:-Concepts#batch-and-format-of-the-collection>) for further description of the batch format.
-```
+```python
 for item in batch.item:
    for (token_id, token_weight) in zip(item.token_id, item.token_weight):
       token = batch.token(token_id)
@@ -45,7 +45,7 @@ for item in batch.item:
 ```
 
 ### How to change the weight of arbitrary class (modality)?
-```
+```python
 # Simple, but wrong approach
 model.class_ids['class_id'] = new_class_weight
 
@@ -56,13 +56,13 @@ model.class_ids = temp_class_weights
 ```
 
 ### How to classify test batch?
-```
+```python
 test_batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos_test')
 model.transform(test_batch_vectorizer)
 ```
 
 ### How to classify test batch by your own code (including smooth theta regularizer)
-```
+```python
 import numpy as np
 def find_and_print_theta(batch, phi):
     for item in batch.item:
@@ -98,7 +98,7 @@ How to input batches via memory?
 * Батчи загружаются в библиотеку с помощью метода `ImportBatches`. Он принимает сообщение `ImprotBatchesArgs`, которое просто перечисляет все батчи, которые нужно загрузить. Можно загружать батчи по одному или по несколько штук за раз - в моем примере они загружаются по одному.
 * Батчи идентифицируются своими `batch.id`. Их нужно передать методу `ARTM.fit_offline` как будто бы эти `id` --- это пути к батчам. В python-интерфейсе это не предусмотрено, но можно обмануть `BatchVectorizer` -- т.е. очистить его `_batch_list`, и руками указать там нужный нам список идентификаторов батчей. Заодно нужно очистить `batch_vectorizer._weights`, или указать там вектор весов батчей.
 
-```
+```python
 model = artm.ARTM(...)
 
 // use whatever settings for batch vectorizer - we'll hack it later
