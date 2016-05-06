@@ -33,6 +33,16 @@ with open (os.path.join(test_folder, batch_name), "wb") as f:
     f.write(batch.SerializeToString())
 ```
 
+### How to get n_dw from the batch?
+See [here](<https://github.com/bigartm/bigartm/wiki/Docs:-Concepts#batch-and-format-of-the-collection>) for further description of the batch format.
+```
+for item in batch.item:
+   for (token_id, token_weight) in zip(item.token_id, item.token_weight):
+      token = batch.token(token_id)
+      class_id = batch.class_id(token_id)   # if you need modalinty
+      # now (token, class_id, token_weight) give you everything you need to know about tokens of the item
+```
+
 ### How to classify test batch?
 ```
 test_batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos_test')
