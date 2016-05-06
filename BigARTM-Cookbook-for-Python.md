@@ -44,6 +44,17 @@ for item in batch.item:
       # gives you everything you need to know about tokens of the item
 ```
 
+### How to change the weight of arbitrary class (modality)?
+```
+# Simple, but wrong approach
+model.class_ids['class_id'] = new_class_weight
+
+# Right approach
+temp_class_weights = model.class_ids
+temp_class_weights['class_id'] = new_class_weight
+model.class_ids = temp_class_weights
+```
+
 ### How to classify test batch?
 ```
 test_batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos_test')
