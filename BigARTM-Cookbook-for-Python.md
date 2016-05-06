@@ -39,8 +39,9 @@ See [here](<https://github.com/bigartm/bigartm/wiki/Docs:-Concepts#batch-and-for
 for item in batch.item:
    for (token_id, token_weight) in zip(item.token_id, item.token_weight):
       token = batch.token(token_id)
-      class_id = batch.class_id(token_id)   # if you need modalinty
-      # now (token, class_id, token_weight) give you everything you need to know about tokens of the item
+      class_id = batch.class_id(token_id)   # if you need the modality of the token
+      # now (token, class_id, token_weight)
+      # gives you everything you need to know about tokens of the item
 ```
 
 ### How to classify test batch?
