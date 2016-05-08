@@ -4,7 +4,7 @@ Batch and format of the Collection
 `Batch` is an internal BigARTM's representation of the input data. Each batch contains one or more documents (`Items`), typically between 100 and 10000 items per batch. An easy way to create batches is to prepare a textual input in one of BigARTM [formats](http://docs.bigartm.org/en/latest/formats.html), and then use an `ArtmParseCollection` to convert it into batches. Input formats assume that the original collection is already tokenized, lemmatized, cleaned from non-textual artifacts, etc. A good examples of the input data can be found on [Downloads](http://docs.bigartm.org/en/latest/download.html) page.
 
 It is also possible to generate batches manually, save and load them from disk. The batch is defined by the following Protobuf message:
-```
+```protobuf
 message Batch {
   repeated Item item = 1;
   optional string id = 2;
