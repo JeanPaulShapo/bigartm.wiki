@@ -116,12 +116,13 @@ model.fit_offline(batch_vectorizer)
 
 ### How to interrupt fitting model after each batch?
 ```python
+from artm.batches_utils import Batch
 class MyBatchVectorizer(object):
     def __init__(self, batch_filename, data_path, batch_size):
         self.data_path = data_path
         self.batch_size = batch_size
-        self._batch_filename = [artm.Batch(batch_filename)]
-        self._batches_list = [artm.Batch(batch_filename)]
+        self._batch_filename = [Batch(batch_filename)]
+        self._batches_list = [Batch(batch_filename)]
         self._weights = [1.0]
 
     @property
