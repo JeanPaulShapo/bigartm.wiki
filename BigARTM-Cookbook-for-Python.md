@@ -8,7 +8,7 @@ model = artm.ARTM(num_topics=15,
                   num_document_passes=5,
                   dictionary=dictionary,
                   scores=[artm.PerplexityScore(name='s1')],
-                  regularizers=[artm.SmoothSparseThetaRegularizer(name='r1', tau=-0.015)])
+                  regularizers=[artm.SmoothSparseThetaRegularizer(name='r1', tau=-0.15)])
 
 model.fit_offline(batch_vectorizer=batch_vectorizer,
                   num_collection_passes=3)
