@@ -3,14 +3,15 @@
 import artm
 batch_vectorizer = artm.BatchVectorizer(data_path=r'D:\Datasets\kos',
                                         data_format='batches')
-
+dictionary = artm.Dictionary(data_path=r'D:\Datasets\kos')
 model = artm.ARTM(num_topics=15,
+                  num_document_passes=5,
+                  dictionary=dictionary,
                   scores=[artm.PerplexityScore(name='s1')],
-                  regularizers=[artm.SmoothSparseThetaRegularizer(name='r1', tau=-0.15)])
+                  regularizers=[artm.SmoothSparseThetaRegularizer(name='r1', tau=-00.0015)])
 
 model.fit_offline(batch_vectorizer=batch_vectorizer,
-                       num_collection_passes=3,
-                       num_document_passes=5)
+                  num_collection_passes=3)
 
 print model.score_tracker['s1'].value
 ```
