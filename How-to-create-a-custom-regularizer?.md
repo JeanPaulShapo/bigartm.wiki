@@ -29,7 +29,7 @@ enum RegularizerType {
   RegularizerType_MyCustomTheta = n+1;
   RegularizerType_Unknown = 9999;
 }
-
+```
 You may use the following command to compile messages.proto ([see this](http://bigartm.readthedocs.io/en/stable/devguide.html#compiling-proto-files-on-windows) for details):
 ```
 .\protoc.exe --cpp_out=. --python_out=. .\artm\messages.proto
