@@ -6,9 +6,11 @@ You need to create a class implementing the ``RegularizeThetaAgent`` interface (
 
 In the ``MyCustomThetaAgentsFactory`` class you need to define a ``CreateRegularizeThetaAgent`` method, which checks arguments and does some initialization work.
 
-In the ``MyCustomThetaAgent`` class you need to define an ``Apply`` method, which takes the (unnormalized) probability distribution ``p(t|d)`` for a given ``d`` and transforms it in a some way (e.g. by adding a constant).
+In the ``MyCustomThetaAgent`` class you need to define an ``Apply`` method, which takes the (unnormalized) probability distribution ``p(t|d)`` for a given ``d`` and transforms it in a some way (e.g. by adding a constant). 
 
 For an example, take a look at ``smooth_sparse_theta.cc``.
+
+Note that handling ``tau`` is your responsibility: your code is assumed to be of form ``theta[topic_id] += tau * x`` instead of just ``theta[topic_id] += x``. This allows for greater flexibility: for example, you can set the ``tau %`` of lowest values to zero (and, in fact, ``specified_sparse_phi.cc`` implements this).
 
 Then, in order to integrate your regularizer into BigARTM, you should do the following.
 
@@ -73,7 +75,7 @@ python setup.py install
 for the changes to take effect.
 
 ## Editing C code
-Finally, there is a switch/case statement in instance.cc in a need of expansion: 
+Finally, there is a switch/case statement in ``instance.cc`` in a need of expansion: 
 ```
    // add here new case if adding new regularizer
   switch (regularizer_type) {
