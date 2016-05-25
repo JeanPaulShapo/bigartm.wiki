@@ -4,9 +4,9 @@
 
 You need to create a class implementing the ``RegularizeThetaAgent`` interface (e.g., ``MyCustomThetaAgent``) and a class implementing ``RegularizerInterface`` interface (e.g., ``MyCustomThetaAgentsFactory``).
 
-In the ``MyCustomThetaAgentsFactory`` class you need to define a ``CreateRegularizeThetaAgent`` method, which checks arguments and does some initialization work.
+In the ``MyCustomThetaAgentsFactory`` class you need to define a ``CreateRegularizeThetaAgent`` method, which checks arguments and does some initialization work. This method will be called every outer iteration, once for every batch. 
 
-In the ``MyCustomThetaAgent`` class you need to define an ``Apply`` method, which takes the (unnormalized) probability distribution ``p(t|d)`` for a given ``d`` and transforms it in a some way (e.g. by adding a constant). 
+In the ``MyCustomThetaAgent`` class you need to define an ``Apply`` method, which takes the (unnormalized) probability distribution ``p(t|d)`` for a given ``d`` and transforms it in a some way (e.g. by adding a constant). This method will be called every inner iteration, once for every document in this batch (``inner_iter * batch_size`` times in total).
 
 For an example, take a look at ``smooth_sparse_theta.cc``.
 
