@@ -1,5 +1,4 @@
 Pages:
-- [Technical Debt](Technical-Debt)
 - [BigARTM Cookbook for Python](BigARTM-Cookbook-for-Python)
 - [Q&A](Q&A)
 
