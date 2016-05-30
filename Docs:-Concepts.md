@@ -32,7 +32,3 @@ There are APIs that allow BigARTM to stream batches from disk, and also APIs tha
 However, in some scenarios users indeed have a global dictionary at the point where they generate batches. The don't want to replicate the global dictionary across all batches, nor they would like to write code that find a set of all distinct tokens present in the batch and re-index them according to batch dictionary. Ideally the users would like to put token IDs from the global dictionary into  Batch.Item.Field.token_id , and keep field Batch.token empty. Then the global dictionary can be deployed via ArtmCreateDictionary / ArtmInitializeModel, and BigARTM should treat all batches as if their  Batch.token  field matches with  DictionaryData.token .
 
 Such batches will have limited usage (for example they must be rejected in ArtmGatherDictionary operation). The fix does some cheating - whenever it sees an empty  Batch.token  it populates it with the entire dictionary. This is not good for performance, but we will improve this later after cleaning up the code in  processor.cc .
-
-class_id
-========
-
