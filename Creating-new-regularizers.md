@@ -4,13 +4,37 @@ This manual describes all necessary steps you need to proceed to create your own
 
 ## Edit protobuf messages
 
-- Open src/artm/messages.proto file and find there the ``RegularizerConfig`` message and a enum ``Type`` in it. As you can see, this enum contains all BigARTM regularizers. Add constants for your regularizer:
+- Open src/artm/messages.proto file and find there the ``RegularizerType`` message. As you can see, this enum contains all BigARTM regularizers. Add constants for your regularizer (save the natural numeric order, 14 and 15 is an example in case when the last constant is 13):
 
 ```
-message RegularizerConfig {
-    enum Type {
+enum RegularizerType {
+  RegularizerType_SmoothSparseTheta = 0;
+  RegularizerType_SmoothSparsePhi = 1;
+  RegularizerType_DecorrelatorPhi = 2;
+  ...
+  RegularizerType_NewRegularizerPhi = 14;
+  RegularizerType_NewRegularizerTheta = 15;
 ```
 
+- In the same file you need to define the configuration of your regularizer. It should contain any meta-data your regularizer will use in it's work. You can see the messages for other regularizers, but in general any regularizer has ``topic_name`` field, that contains the names of topics, the regularizer will deal with. Regularizers of $\Phi$ matrix usually have ``class_id` field, that can be an array (and then it denotes all modalities, which tokens will be regularized) or single string (the name of one modality to be regularized). $\Phi$ regularizers usually also contains ``dictionary_name`` parameter, because dictionaries are often contain useful information. $\Theta$ regulzrizers should contain ``alpha_iter`` parameter, that denotes the additional multipliers for regularization addition $r_{wt}$. It is an array with length equal to the number of document passes, and helps to change the influence of the reugularizer on each pass through the document in a special way.
+
+Your messages can have the following form:
+
+```
+message NewRegularizerPhiConfig {
+  repeated string topic_name = 1;
+  repeated string class_id = 2;
+  optional string dictionary_name = 3;
+  ...
+}
+
+message NewRegularizerThetaConfig {
+  repeated string topic_name = 1;
+  repeated float alpha_iter = 2;
+  ...
+}
+```
+ 
 ## Implementation
 
 You need to create a class implementing the ``RegularizeThetaAgent`` interface (e.g., ``MyCustomThetaAgent``) and a class implementing ``RegularizerInterface`` interface (e.g., ``MyCustomThetaAgentsFactory``).
