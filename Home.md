@@ -1,5 +1,5 @@
 Pages:
 - [Q&A](Q&A)
-- [Create new regularizers](https://github.com/bigartm/bigartm/wiki/Creating-new-regularizers)
+- [Creating new regularizers](https://github.com/bigartm/bigartm/wiki/Creating-new-regularizers)
 
 Refer to the [website](http://bigartm.org/) for more links.
