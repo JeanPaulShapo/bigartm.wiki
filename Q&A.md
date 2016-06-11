@@ -282,7 +282,7 @@ for batch in batch_filenames:
 ```
 
 ==================================
-What is the batch?
+###What is the batch?
 
 `Batch` is an internal BigARTM's representation of the input data. Each batch contains one or more documents (`Items`), typically between 100 and 10000 items per batch. An easy way to create batches is to prepare a textual input in one of BigARTM [formats](http://docs.bigartm.org/en/latest/formats.html), and then use an `ArtmParseCollection` to convert it into batches. Input formats assume that the original collection is already tokenized, lemmatized, cleaned from non-textual artifacts, etc. A good examples of the input data can be found on [Downloads](http://docs.bigartm.org/en/latest/download.html) page.
 
