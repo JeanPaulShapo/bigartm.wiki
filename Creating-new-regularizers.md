@@ -6,8 +6,10 @@ This manual describes all necessary steps you need to proceed to create your own
 
 - Open src/artm/messages.proto file and find there the ``RegularizerConfig`` message and a enum ``Type`` in it. As you can see, this enum contains all BigARTM regularizers. Add constants for your regularizer:
 
+```
 message RegularizerConfig {
     enum Type {
+```
 
 ## Implementation
 
