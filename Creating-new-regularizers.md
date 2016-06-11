@@ -46,7 +46,22 @@ Alternatively, we recommend you to build re-project Visual Studio or Linux, and 
 
 - The regularizers are the part of C++ core, so you need to create .h and .cc files for you regularizer and store them in the ``src/artm/regularizers`` directory. We recommend you to use ``smooth_sparse_phi.h`` and ``smooth_sparse_phi.cc`` (or ``smooth_sparse_theta.h`` and ``smooth_sparse_theta.cc`` respectively) as an example. We will talk about the content of these files in next sections.
 
-- There is a switch/case statement in ``src/artm/core/instance.cc`` in a need of expansion: 
+- In the head of file ``src/artm/core/instance.cc`` include file of your new regularizer:
+```
+#include "artm/regularizer_interface.h"
+#include "artm/regularizer/decorrelator_phi.h"
+#include "artm/regularizer/multilanguage_phi.h"
+#include "artm/regularizer/smooth_sparse_theta.h"
+...
+#include "artm/regularizer/new_regularizer_phi.h"
+#include "artm/regularizer/new_regularizer_theta.h"
+
+#include "artm/score/items_processed.h"
+#include "artm/score/sparsity_theta.h"
+...
+```
+
+- There is a switch/case statement in the same file in a need of expansion: 
 ```
   switch (regularizer_type) {
     case artm::RegularizerType_SmoothSparseTheta: {
