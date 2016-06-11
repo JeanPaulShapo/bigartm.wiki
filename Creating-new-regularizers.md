@@ -109,6 +109,38 @@ Alternatively, we recommend you to build re-project Visual Studio or Linux, and 
 
 ## General changes in Python API
 
+- Edit ``constants.py`` to reflect the changes made to ``enum RegularizerType`` in ``messages.proto``:
+```
+ RegularizerType_SmoothSparseTheta = 0
+ RegularizerType_SmoothSparsePhi = 1
+ ...
+ RegularizerType_NewRegularizerPhi = 14
+ RegularizerType_NewRegularizerTheta = 15
+```
+
+- Update ``_regularizer_type`` in ``master_component.py`` with something like this:
+```
+def _regularizer_type(config):
+    if isinstance(config, messages.SmoothSparseThetaConfig):
+        return constants.RegularizerType_SmoothSparseTheta
+    
+    ...
+
+    elif isinstance(config, messages.NewRegularizerPhiConfig):
+        return constants.RegularizerType_NewRegularizerPhi
+
+    elif isinstance(config, messages.NewRegularizerThetaConfig):
+        return constants.RegularizerType_NewRegularizerTheta
+```
+
+- You may need to run
+```
+python setup.py build
+python setup.py install
+```
+for the changes to take effect.
+
+
 # Phi regularizer
 
 ## Writing C++ code
@@ -212,4 +244,3 @@ Finally, there is a switch/case statement in ``instance.cc`` in a need of expans
       break;
     }
 ```
-
