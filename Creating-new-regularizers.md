@@ -90,7 +90,43 @@ Alternatively, we recommend you to build re-project Visual Studio or Linux, and 
     }
 ```
 
-## Implementation
+- Modify file ``src/artm/CMakeLists.txt``:
+```
+	regularizer/decorrelator_phi.cc
+	regularizer/decorrelator_phi.h
+	regularizer/multilanguage_phi.cc
+	regularizer/multilanguage_phi.h
+	regularizer/smooth_sparse_phi.cc
+	regularizer/smooth_sparse_phi.h
+        ...
+	regularizer/new_regularizer_phi.cc
+	regularizer/new_regularizer_phi.h
+	regularizer/new_regularizer_theta.cc
+	regularizer/new_regularizer_theta.h
+```
+
+- Proceed the same operation with ``utils/cpplint_files.txt``
+
+## General changes in Python API
+
+# Phi regularizer
+
+## Writing C++ code
+
+## Writing Python API code
+
+
+# Theta regularizer
+
+## Writing C++ code
+
+## Writing Python API code
+
+
+
+
+
+
 
 You need to create a class implementing the ``RegularizeThetaAgent`` interface (e.g., ``MyCustomThetaAgent``) and a class implementing ``RegularizerInterface`` interface (e.g., ``MyCustomThetaAgentsFactory``).
 
