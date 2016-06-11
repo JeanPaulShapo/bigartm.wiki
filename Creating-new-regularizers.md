@@ -109,7 +109,7 @@ Alternatively, we recommend you to build re-project Visual Studio or Linux, and 
 
 ## General changes in Python API
 
-- Edit ``constants.py`` to reflect the changes made to ``enum RegularizerType`` in ``messages.proto``:
+- Edit ``python/artm/wrapper/constants.py`` to reflect the changes made to ``enum RegularizerType`` in ``messages.proto``:
 ```
  RegularizerType_SmoothSparseTheta = 0
  RegularizerType_SmoothSparsePhi = 1
@@ -118,7 +118,7 @@ Alternatively, we recommend you to build re-project Visual Studio or Linux, and 
  RegularizerType_NewRegularizerTheta = 15
 ```
 
-- Update ``_regularizer_type`` in ``master_component.py`` with something like this:
+- Update ``_regularizer_type`` in ``python/artm/master_component.py`` with something like this:
 ```
 def _regularizer_type(config):
     if isinstance(config, messages.SmoothSparseThetaConfig):
@@ -133,6 +133,21 @@ def _regularizer_type(config):
         return constants.RegularizerType_NewRegularizerTheta
 ```
 
+- You need to add class-wrapper for your regularizer into the ``python/artm/regularizers.py``. Note, that the Phi regularizer should be inherited from the ``BaseRegularizerPhi``, and Theta one from ``BaseRegularizerTheta``. Use any other class as an example. Note, that these two classes and ``BaseRegularizer`` has pre-defined fields with properties and setters. Don't repeat these fields and add warning methods for ones that doesn't appear in your regularizer:
+
+```
+    @property
+    def class_ids(self):
+        raise KeyError('No class_ids parameter')
+
+...
+    @class_ids.setter
+    def class_ids(self, class_ids):
+        raise KeyError('No class_ids parameter')
+```
+
+Also take into consideration the notation of parameters naming (for example, class_ids is a list, and class_id is a scalar). Learn attentively other classes and don't forget to write the doc-strings in the same format.
+
 - You may need to run
 ```
 python setup.py build
@@ -140,20 +155,9 @@ python setup.py install
 ```
 for the changes to take effect.
 
+# Phi regularizer C++ code
 
-# Phi regularizer
-
-## Writing C++ code
-
-## Writing Python API code
-
-
-# Theta regularizer
-
-## Writing C++ code
-
-## Writing Python API code
-
+# Theta regularizer C++ code
 
 
 
