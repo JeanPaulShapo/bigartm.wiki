@@ -4,7 +4,7 @@ This manual describes all necessary steps you need to proceed to create your own
 
 ## Edit protobuf messages
 
-- Open src/artm/messages.proto file and find there the ``RegularizerType`` message. As you can see, this enum contains all BigARTM regularizers. Add constants for your regularizer (save the natural numeric order, 14 and 15 is an example in case when the last constant is 13):
+- Open ``src/artm/messages.proto`` file and find there the ``RegularizerType`` message. As you can see, this enum contains all BigARTM regularizers. Add constants for your regularizer (save the natural numeric order, 14 and 15 is an example in case when the last constant is 13):
 
 ```
 enum RegularizerType {
@@ -16,7 +16,7 @@ enum RegularizerType {
   RegularizerType_NewRegularizerTheta = 15;
 ```
 
-- In the same file you need to define the configuration of your regularizer. It should contain any meta-data your regularizer will use in it's work. You can see the messages for other regularizers, but in general any regularizer has ``topic_name`` field, that contains the names of topics, the regularizer will deal with. Regularizers of $\Phi$ matrix usually have ``class_id`` field, that can be an array (and then it denotes all modalities, which tokens will be regularized) or single string (the name of one modality to be regularized). Phi regularizers usually also contains ``dictionary_name`` parameter, because dictionaries are often contain useful information. Theta regulzrizers should contain ``alpha_iter`` parameter, that denotes the additional multipliers for regularization addition r_wt. It is an array with length equal to the number of document passes, and helps to change the influence of the reugularizer on each pass through the document in a special way.
+- In the same file you need to define the configuration of your regularizer. It should contain any meta-data your regularizer will use in it's work. You can see the messages for other regularizers, but in general any regularizer has ``topic_name`` field, that contains the names of topics, the regularizer will deal with. Regularizers of Phi matrix usually have ``class_id`` field, that can be an array (and then it denotes all modalities, which tokens will be regularized) or single string (the name of one modality to be regularized). Phi regularizers usually also contains ``dictionary_name`` parameter, because dictionaries are often contain useful information. Theta regularizers should contain ``alpha_iter`` parameter, that denotes the additional multipliers for regularization addition r_wt. It is an array with length equal to the number of document passes, and helps to change the influence of the regularizer on each pass through the document in a special way.
 
 Your messages can have the following form:
 
@@ -40,9 +40,41 @@ message NewRegularizerThetaConfig {
 .\protoc.exe --cpp_out=. --python_out=. .\artm\messages.proto
 ```
 
-Alternatively, we recommend you to build re-project Visual Studio or Linux, and this step will be proceeded automatically. The only recommendation is to remove the old messages_pb2.py file from the python/artm/wrapper directory.
+Alternatively, we recommend you to build re-project Visual Studio or Linux, and this step will be proceeded automatically. The only recommendation is to remove the old ``messages_pb2.py`` file from the ``python/artm/wrapper`` directory.
 
- 
+## Edit core files and utilities
+
+- The regularizers are the part of C++ core, so you need to create .h and .cc files for you regularizer and store them in the ``src/artm/regularizers`` directory. We recommend you to use ``smooth_sparse_phi.h`` and ``smooth_sparse_phi.cc`` (or ``smooth_sparse_theta.h`` and ``smooth_sparse_theta.cc`` respectively) as an example. We will talk about the content of these files in next sections.
+
+- There is a switch/case statement in ``src/artm/core/instance.cc`` in a need of expansion: 
+```
+  switch (regularizer_type) {
+    case artm::RegularizerType_SmoothSparseTheta: {
+      CREATE_OR_RECONFIGURE_REGULARIZER(::artm::SmoothSparseThetaConfig,
+                                        ::artm::regularizer::SmoothSparseTheta);
+      break;
+    }
+
+    case artm::RegularizerType_SmoothSparsePhi: {
+      CREATE_OR_RECONFIGURE_REGULARIZER(::artm::SmoothSparsePhiConfig,
+                                        ::artm::regularizer::SmoothSparsePhi);
+      break;
+    }
+
+    ...
+
+    case artm::RegularizerType_NewRegularizerPhi: {
+      CREATE_OR_RECONFIGURE_REGULARIZER(::artm::NewRegularizerPhiConfig,
+                                        ::artm::regularizer::NewRegularizerPhi);
+      break;
+
+    case artm::RegularizerType_NewRegularizerTheta: {
+      CREATE_OR_RECONFIGURE_REGULARIZER(::artm::NewRegularizerThetaConfig,
+                                        ::artm::regularizer::NewRegularizerTheta);
+      break;
+    }
+```
+
 ## Implementation
 
 You need to create a class implementing the ``RegularizeThetaAgent`` interface (e.g., ``MyCustomThetaAgent``) and a class implementing ``RegularizerInterface`` interface (e.g., ``MyCustomThetaAgentsFactory``).
