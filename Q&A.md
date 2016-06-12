@@ -282,7 +282,7 @@ for batch in batch_filenames:
 ```
 
 ==================================
-###What is the batch?
+### What is the batch?
 
 `Batch` is an internal BigARTM's representation of the input data. Each batch contains one or more documents (`Items`), typically between 100 and 10000 items per batch. An easy way to create batches is to prepare a textual input in one of BigARTM [formats](http://docs.bigartm.org/en/latest/formats.html), and then use an `ArtmParseCollection` to convert it into batches. Input formats assume that the original collection is already tokenized, lemmatized, cleaned from non-textual artifacts, etc. A good examples of the input data can be found on [Downloads](http://docs.bigartm.org/en/latest/download.html) page.
 
@@ -317,8 +317,55 @@ However, in some scenarios users indeed have a global dictionary at the point wh
 Such batches will have limited usage (for example they must be rejected in ArtmGatherDictionary operation). The fix does some cheating - whenever it sees an empty  Batch.token  it populates it with the entire dictionary. This is not good for performance, but we will improve this later after cleaning up the code in  processor.cc .
 
 ==================================
-###How to determine the actual version of artm.dll?
+### How to determine the actual version of artm.dll?
 
 You may use [Process Explorer](https://technet.microsoft.com/en-us/sysinternals/processexplorer.aspx) tool to verify that your python script loads BigARTM from the expected location:
 [[https://raw.githubusercontent.com/bigartm/bigartm/master/docs/_images/Procexp_check_artm.png]]
 Typically the *expected location* is the one where you extracted BigARTM release package.
+
+
+Can I use BigARTM from other programming languages (not Python)?
+==================================
+
+Yes, as long as your language has an implementation of Google Protocol Buffers (the list can be found [here] (https://code.google.com/p/protobuf/wiki/ThirdPartyAddOns)).
+Note that Google officially supports C++, Python and Java.
+
+The following figure shows how to call BigARTM methods directly
+on ``artm.dll`` (Windows) or ``artm.so`` (Linux).
+
+[[https://raw.githubusercontent.com/bigartm/bigartm/master/docs/_images/APIs.png]]
+
+To write your API please refer to [C interface](http://bigartm.readthedocs.io/en/stable/ref/c_interface.html)
+
+How to retrieve Theta matrix from BigARTM (C++)
+==================================
+
+Theta matrix is a matrix that contains the distribution of several items (columns of the matrix)
+into topics (rows of the matrix).
+There are three ways to retrieve such information from BigARTM, and the correct way depends on your scenario.
+
+1. **You want to get Theta matrix for the same collection as you have used to infer the topic model.**
+
+   Set `MasterComponentConfig.cache_theta` to *true* prior to the last iteration,
+   and after the iteration use `MasterComponent::GetThetaMatrix` (in C++).
+
+2. **You want to repeatedly monitor a small portion of the Theta matrix during ongoing iterations.**
+
+   In this case you should create Theta Snippet score, defined via `ThetaSnippetScoreConfig`,
+   and then use `MasterComponent::GetScoreAs` to retrieve the resulting `ThetaSnippetScore` message.
+
+   This configuration of Theta Snippet score require you to provide `ThetaSnippetScoreConfig.item_id`
+   listing all IDs of the items that should have Theta's collected.
+   If you created the batches manually you should have specified such IDs in :attr:`Item.id` field.
+   If you used other methods to parse the collection from disk then you shouldn't try using sequential IDs, starting with 1.
+
+   Remember that Theta snippet score is designed to handle only a small number of items.
+   Attemp to retrieve 100+ items will have a negative effect on performance.
+
+3. **You want to classify a new set of items with an existing model.**
+
+   In this case you need to create a `Batch`, containing your new items.
+   Then copy this batch to `GetThetaMatrixArgs.batch` message,
+   specify `GetThetaMatrixArgs.model_name`, and use
+   `MasterComponent::GetThetaMatrix` (in C++) to retrieve Theta matrix.
+   In this case there is no need set `MasterComponentConfig.cache_theta` to *true*.
