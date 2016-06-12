@@ -356,7 +356,7 @@ There are three ways to retrieve such information from BigARTM, and the correct 
 
    This configuration of Theta Snippet score require you to provide `ThetaSnippetScoreConfig.item_id`
    listing all IDs of the items that should have Theta's collected.
-   If you created the batches manually you should have specified such IDs in :attr:`Item.id` field.
+   If you created the batches manually you should have specified such IDs in `Item.id` field.
    If you used other methods to parse the collection from disk then you shouldn't try using sequential IDs, starting with 1.
 
    Remember that Theta snippet score is designed to handle only a small number of items.
