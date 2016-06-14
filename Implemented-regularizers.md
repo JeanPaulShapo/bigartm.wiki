@@ -8,22 +8,31 @@ ToDo(MelLain)
 
 #### M-step formula:
 
-p_wt \propto (n_wt + tau * f(p_wt) * dict[w])
+``p_wt`` \propto (``n_wt`` + ``tau`` * ``f(p_wt)`` * ``dict[w]``)
 
 #### Description:
 
-This regularizer provides an opportunity to smooth or to sparse subsets of topics using any specified distribution. It will be useful in next cases:
+This regularizer provides an opportunity to smooth or to sparse subsets of topics using any specified distribution.
 
-- smooth or sparse all topics using uniform distribution;
-- sparse one set of topic and smooth another set (two regularizers are necessary);
-- use smoothing or sparsing with given distribution;
-- deal only only with given modality;
+To control the type of the distribution over tokens one can use the dictionary (``dict``), and the function (``f``). ``dict` is an object of Dictionary class, containing list with all unique tokens and corresponding list of values, which can be specified by the user. These values are ``dict[w]``. ``f`` is a transform function, the derivative of the function under the KL-divergence in the source formula of the regularizer.
 
-To control the type of the distribution over tokens one can use the dictionary ('dict'), and the function ('f'). 'dict' is an object of Dictionary class, containing list with all unique tokens and corresponding list of values, which can be specified by the user. These values are 'dict[w]'. 'f' is a transform function, the derivative of the function under the KL-divergence in the source formula of the regularizer.
+If the dictionary is not specified, all values will be 1. If is specified, and there's no value for the token in it, the token will be skipped. The ``f`` is const 1 by default.
 
-If the dictionary is not specified, all values will be 1. If is specified, and there's no value for the token in it, the token will be skipped. The 'f' is const 1 by default.
+#### Usage:
 
-#### Usage: 
+There're several strategies of usages of this regularizer:
+
+- simply smooth or sparse all values in the Phi matrix with value ``n``: create one regularizer and assign ``tau`` to ``n``;
+- divide all topics into two groups (subject and background), sparse first group to increase their quality and smooth second one to gather there all background tokens: create two regularizers, specify ``topic_names`` parameters with corresponding list in both ones and set ``tau`` in sparsing regularizer to some negative value, and in smoothing to some positive one;
+- smooth or sparse only tokens of specified modalities: create one regularizer and specify parameter ``class_ids`` with list of names of modalities to be regularized;
+- smooth or sparse only tokens from pre-defined list: edit the Dictionary object of the collection and change ``value`` field of the dictionary for tokens from this list should be set to some positive constant (remember, that it will be ``dict[w]`` in formula), and for other tokens ``value`` field should be set to 0.
+
+All these strategies can be transformed, merged to each other etc.
+
+Notes:
+- smoothing in second strategy should be started from the start of model learning and be constant;
+- sparsing should start after some iterations and it's influence should increase gradually;
+- setting different values to ``value`` field for tokens from pre-defined list in last strategy gives an opportunity to deal with each token as it is necessary.
 
 ## Smooth/sparse Theta
 
