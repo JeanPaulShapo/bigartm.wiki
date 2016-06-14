@@ -6,6 +6,12 @@ This page describes the features and cases of usage of the regularizers, that ha
 
 ToDo(MelLain)
 
+#### M-step formula: 
+
+#### Description:
+
+#### Usage:
+
 ## Smooth/sparse Theta
 
 ToDo(MelLain)
