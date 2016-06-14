@@ -6,7 +6,7 @@ This page describes the features and cases of usage of the regularizers, that ha
 
 ToDo(MelLain)
 
-#### M-step formula: 
+#### M-step formula: ![x^2_6](http://www.sciweavers.org/tex2img.phpeq=1%2Bsin%28mc%5E2%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=)
 
 #### Description:
 
