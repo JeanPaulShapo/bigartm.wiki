@@ -6,40 +6,88 @@ This page describes the features and cases of usage of the regularizers, that ha
 
 ToDo(MelLain)
 
-#### M-step formula: ![x^2_6](http://www.sciweavers.org/tex2img.php?eq=1%2Bsin%28mc%5E2%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=)
+#### M-step formula: 
 
-#### Description: ![equation](http://www.sciweavers.org/tex2img.php?eq=1%2Bsin%28mc%5E2%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=)
+#### Description: 
 
-#### Usage:
+#### Usage: 
 
 ## Smooth/sparse Theta
 
 ToDo(MelLain)
 
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
+
 ## Decorrelator Phi
 
 ToDo(MelLain)
+
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
 
 ## Label regularization Phi
 
 ToDo(MelLain)
 
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
+
 ## Specified sparse Phi
 
 ToDo(MelLain)
+
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
 
 ## Improve coherence Phi
 
 ToDo(MelLain)
 
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
+
 ## Smooth Ptdw regularizer
 
 ToDo(MelLain)
+
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
 
 ## Decorrelator Phi
 
 ToDo(MelLain)
 
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
+
 ## Topic selection Theta
 
 ToDo(MelLain)
+
+#### M-step formula: 
+
+#### Description: 
+
+#### Usage: 
