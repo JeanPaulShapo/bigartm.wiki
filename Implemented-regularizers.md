@@ -4,8 +4,6 @@ This page describes the features and cases of usage of the regularizers, that ha
 
 ## Smooth/sparse Phi
 
-ToDo(MelLain)
-
 #### M-step formula:
 
 ``p_wt`` \propto (``n_wt`` + ``tau`` * ``f(p_wt)`` * ``dict[w]``)
