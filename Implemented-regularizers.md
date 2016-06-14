@@ -23,14 +23,15 @@ There're several strategies of usages of this regularizer:
 - simply smooth or sparse all values in the Phi matrix with value ``n``: create one regularizer and assign ``tau`` to ``n``;
 - divide all topics into two groups (subject and background), sparse first group to increase their quality and smooth second one to gather there all background tokens: create two regularizers, specify ``topic_names`` parameters with corresponding list in both ones and set ``tau`` in sparsing regularizer to some negative value, and in smoothing to some positive one;
 - smooth or sparse only tokens of specified modalities: create one regularizer and specify parameter ``class_ids`` with list of names of modalities to be regularized;
-- smooth or sparse only tokens from pre-defined list: edit the Dictionary object of the collection and change ``value`` field of the dictionary for tokens from this list should be set to some positive constant (remember, that it will be ``dict[w]`` in formula), and for other tokens ``value`` field should be set to 0.
+- smooth or sparse only tokens from pre-defined list: edit the Dictionary object of the collection and change ``value`` field of the dictionary for tokens from this list should be set to some positive constant (remember, that it will be ``dict[w]`` in formula), and for other tokens ``value`` field should be set to 0;
+- increase the influence on the small ``p_wt`` values and reduce on the big: define the ``f`` function by specifying the ``KlFunctionInfo`` object to ``kl_function_info`` parameter (don't forget, that ``f`` will be the derivative of this function).
 
 All these strategies can be transformed, merged to each other etc.
 
 Notes:
 - smoothing in second strategy should be started from the start of model learning and be constant;
 - sparsing should start after some iterations and it's influence should increase gradually;
-- setting different values to ``value`` field for tokens from pre-defined list in last strategy gives an opportunity to deal with each token as it is necessary.
+- setting different values to ``value`` field for tokens from pre-defined list in pre-last strategy gives an opportunity to deal with each token as it is necessary.
 
 ## Smooth/sparse Theta
 
