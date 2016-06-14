@@ -52,6 +52,7 @@ There're several strategies of usages of this regularizer:
 
 - simply smooth or sparse all values in the Theta matrix with value ``n``: create one regularizer and assign ``tau`` to ``n``;
 - divide all topics into two groups (subject and background), sparse first group to increase their quality and smooth second one to gather there all background tokens: create two regularizers, specify ``topic_names`` parameters with corresponding list in both ones and set ``tau`` in sparsing regularizer to some negative value, and in smoothing to some positive one;
+- increase the influence of the regularizer on later passes through the document: specify ``alpha_iter`` list with ``k`` values from smaller to greater, where ``k`` is a number of passes though the document;
 - increase the influence on the small ``p_td`` values and reduce on the big: define the ``f`` function by specifying the ``KlFunctionInfo`` object to ``kl_function_info`` parameter (don't forget, that ``f`` will be the derivative of this function).
 
 All these strategies can be transformed, merged to each other etc.
@@ -63,13 +64,32 @@ Notes:
 
 ## Decorrelator Phi
 
-ToDo(MelLain)
+#### M-step formula:
 
-#### M-step formula: 
+``p_wt`` \propto (``n_wt`` - ``tau`` * ``p_wt`` * ``sum_{s \in T\t}``(``p_ws``)) 
 
-#### Description: 
+#### Description:
 
-#### Usage: 
+This regularizer provides an opportunity to smooth or to sparse subsets of topics in Theta matrix.
+
+To control the influence of the regularizer on each document pass one can use ``alpha_iter`` parameter, which is a list with length equal to number of passes through the document, and the function ``f``. ``f`` is a transform function, the derivative of the function under the KL-divergence in the source formula of the regularizer.
+If ``alpha_iter`` is not specified, it is 1 for all passes. The ``f`` is const 1 by default.
+
+#### Usage:
+
+There're several strategies of usages of this regularizer:
+
+- simply smooth or sparse all values in the Theta matrix with value ``n``: create one regularizer and assign ``tau`` to ``n``;
+- divide all topics into two groups (subject and background), sparse first group to increase their quality and smooth second one to gather there all background tokens: create two regularizers, specify ``topic_names`` parameters with corresponding list in both ones and set ``tau`` in sparsing regularizer to some negative value, and in smoothing to some positive one;
+- increase the influence of the regularizer on later passes through the document: specify ``alpha_iter`` list with ``k`` values from smaller to greater, where ``k`` is a number of passes though the document;
+- increase the influence on the small ``p_td`` values and reduce on the big: define the ``f`` function by specifying the ``KlFunctionInfo`` object to ``kl_function_info`` parameter (don't forget, that ``f`` will be the derivative of this function).
+
+All these strategies can be transformed, merged to each other etc.
+
+Notes:
+- smoothing in second strategy should be started from the start of model learning and be constant;
+- sparsing should start after some iterations and it's influence should increase gradually;
+- fitting (with regularization or not) will be different in cases of ``ARTM.reuse_theta`` flag set to True or False.
 
 ## Label regularization Phi
 
