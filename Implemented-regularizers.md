@@ -6,9 +6,13 @@ This page describes the features and cases of usage of the regularizers, that ha
 
 ToDo(MelLain)
 
-#### M-step formula: p_wt \propto (n_wt + tau * f(p_wt) * dict[w])
+#### M-step formula:
 
-#### Description: This regularizer provides an opportunity to smooth or to sparse subsets of topics using any specified distribution. It will be useful in next cases:
+p_wt \propto (n_wt + tau * f(p_wt) * dict[w])
+
+#### Description:
+
+This regularizer provides an opportunity to smooth or to sparse subsets of topics using any specified distribution. It will be useful in next cases:
 
 - smooth or sparse all topics using uniform distribution;
 - sparse one set of topic and smooth another set (two regularizers are necessary);
