@@ -2,7 +2,7 @@
 
 This page describes the features and cases of usage of the regularizers, that have already been implemented in the core of BigARTM library. Detailed description of parameters of the regularizers in the Python API can be seen [here](http://docs.bigartm.org/en/stable/python_interface/regularizers.html).
 
-Examples of usage of the regularizer can be found [here](https://github.com/bigartm/bigartm-book/blob/master/README.md)
+Examples of the usage of the regularizers can be found [here](https://github.com/bigartm/bigartm-book/blob/master/README.md)
 
 ## Smooth/sparse Phi
 
