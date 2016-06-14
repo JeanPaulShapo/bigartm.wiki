@@ -12,7 +12,7 @@ This page describes the features and cases of usage of the regularizers, that ha
 
 This regularizer provides an opportunity to smooth or to sparse subsets of topics using any specified distribution.
 
-To control the type of the distribution over tokens one can use the dictionary (``dict``), and the function (``f``). ``dict`` is an object of Dictionary class, containing list with all unique tokens and corresponding list of values, which can be specified by the user. These values are ``dict[w]``. ``f`` is a transform function, the derivative of the function under the KL-divergence in the source formula of the regularizer.
+To control the type of the distribution over tokens one can use the dictionary (``dict``), and the function ``f``. ``dict`` is an object of Dictionary class, containing list with all unique tokens and corresponding list of values, which can be specified by the user. These values are ``dict[w]``. ``f`` is a transform function, the derivative of the function under the KL-divergence in the source formula of the regularizer.
 
 If the dictionary is not specified, all values will be 1. If is specified, and there's no value for the token in it, the token will be skipped. The ``f`` is const 1 by default.
 
@@ -35,13 +35,31 @@ Notes:
 
 ## Smooth/sparse Theta
 
-ToDo(MelLain)
+#### M-step formula:
 
-#### M-step formula: 
+``p_td`` \propto (``n_td`` + ``tau`` * ``alpha_iter[iter]`` * ``f(p_td)``)
 
-#### Description: 
+#### Description:
 
-#### Usage: 
+This regularizer provides an opportunity to smooth or to sparse subsets of topics in Theta matrix.
+
+To control the influence of the regularizer on each document pass one can use ``alpha_iter`` parameter, which is a list with length equal to number of passes through the document, and the function ``f``. ``f`` is a transform function, the derivative of the function under the KL-divergence in the source formula of the regularizer.
+If ``alpha_iter`` is not specified, it is 1 for all passes. The ``f`` is const 1 by default.
+
+#### Usage:
+
+There're several strategies of usages of this regularizer:
+
+- simply smooth or sparse all values in the Theta matrix with value ``n``: create one regularizer and assign ``tau`` to ``n``;
+- divide all topics into two groups (subject and background), sparse first group to increase their quality and smooth second one to gather there all background tokens: create two regularizers, specify ``topic_names`` parameters with corresponding list in both ones and set ``tau`` in sparsing regularizer to some negative value, and in smoothing to some positive one;
+- increase the influence on the small ``p_td`` values and reduce on the big: define the ``f`` function by specifying the ``KlFunctionInfo`` object to ``kl_function_info`` parameter (don't forget, that ``f`` will be the derivative of this function).
+
+All these strategies can be transformed, merged to each other etc.
+
+Notes:
+- smoothing in second strategy should be started from the start of model learning and be constant;
+- sparsing should start after some iterations and it's influence should increase gradually;
+- fitting (with regularization or not) will be different in cases of ``ARTM.reuse_theta`` flag set to True or False.
 
 ## Decorrelator Phi
 
