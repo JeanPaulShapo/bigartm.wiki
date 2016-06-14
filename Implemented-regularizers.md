@@ -64,17 +64,7 @@ ToDo(MelLain)
 
 ## Smooth Ptdw regularizer
 
-ToDo(MelLain)
-
-#### M-step formula: 
-
-#### Description: 
-
-#### Usage: 
-
-## Decorrelator Phi
-
-ToDo(MelLain)
+ToDo(AnyaP)
 
 #### M-step formula: 
 
