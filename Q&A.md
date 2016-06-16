@@ -244,7 +244,8 @@ for my_batch in my_batches:
    import_batches_args = artm.messages_pb2.ImportBatchesArgs
    import_batches_args.batch.append(my_batch)
    batch_vectorizer._batches_list += my_batch.id()
-   model.master.ImportBatches(import_batches_args)
+   #model.master.ImportBatches(import_batches_args) - use next line if this doesn't work
+   model._lib.ArtmImportBatches(artm_model.master.master_id, import_batches_args)
 model.fit_offline(batch_vectorizer)
 ```
 
