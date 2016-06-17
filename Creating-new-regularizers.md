@@ -148,7 +148,7 @@ def _regularizer_type(config):
 
 Also take into consideration the notation of parameters naming (for example, class_ids is a list, and class_id is a scalar). Learn attentively other classes and don't forget to write the doc-strings in the same format.
 
-- Add your regularizers into __ALL__ list in ``regularizers.py``:
+- Add your regularizers into ``__ALL__`` list in ``regularizers.py``:
 ```
 __all__ = [
     'KlFunctionInfo',
