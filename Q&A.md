@@ -372,7 +372,7 @@ There are three ways to retrieve such information from BigARTM, and the correct 
    In this case there is no need set `MasterComponentConfig.cache_theta` to *true*.
 
 
-How to apply custom phi regularizers in Python
+Custom phi regularizers in Python
 ===============================================
 You start as usual by fitting the model:
 ```
