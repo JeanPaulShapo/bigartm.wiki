@@ -370,3 +370,64 @@ There are three ways to retrieve such information from BigARTM, and the correct 
    specify `GetThetaMatrixArgs.model_name`, and use
    `MasterComponent::GetThetaMatrix` (in C++) to retrieve Theta matrix.
    In this case there is no need set `MasterComponentConfig.cache_theta` to *true*.
+
+
+How to apply custom phi regularizers in Python
+===============================================
+
+```
+import artm
+from pandas import DataFrame
+
+batch_vectorizer = artm.BatchVectorizer(data_path=r'C:\bigartm\data',
+                                        data_format='bow_uci',
+                                        collection_name='kos')
+model = artm.ARTM(num_topics=15,
+                  num_document_passes=5,
+                  dictionary=batch_vectorizer.dictionary,
+                  scores=[artm.PerplexityScore(name='s1')],
+                  regularizers=[artm.SmoothSparsePhiRegularizer(name='r1', tau=-0.05)])
+
+model.fit_offline(batch_vectorizer=batch_vectorizer,
+                  num_collection_passes=3)
+
+print model.score_tracker['s1'].value
+
+# We assume that you are familiar with the main regularizaiton formula "pwt = norm(nwt + rwt)".
+# Here we define a name for the matrix with regularization coefficients
+rwt_name = 'rwt'
+
+# Optional step - retrieve pwt matrix and look at (0, 0) element.
+# In the following code we are going to calculate pwt from "pwt = norm(nwt + rwt)" formula.
+# This is done by BigARTM methods "master.regularize_model" and "master.normalize_model".
+# Nice to double-check that these methods reproduce the same pwt.iloc[0, 0] as you get from model.fit_offline
+pwt = model.get_phi(model_name=model.model_pwt)  # this is the same as model.get_phi()
+print pwt.iloc[0, 0]
+
+# Calculate "rwt" matrix with the same weights as you put in the model
+# (this is done internally in fit_offline, however it removes rwt matrix
+# in v0.8.2 we will give you an option to preserve rwt matrix after fit_offline,
+# and then regularize_model step will be redundant)
+model.master.regularize_model(pwt=model.model_pwt, nwt=model.model_nwt, rwt=rwt_name,
+                              regularizer_name=['r1'], regularizer_tau=[-0.05])
+
+#At this point 'rwt' model is not exposed to python, its internaltype is 'DensePhiMatrix' - as you may check like this:
+#print [x.type for x in model.info.model if x.name == 'rwt']
+#You may attach the 'rwt' model to data frame as follows, which switches its internal type to 'AttachedPhiMatrix'
+#After that you may edit it.
+
+(meta, nd_array) = model.master.attach_model('rwt')
+attached_rwt = DataFrame(data=nd_array, columns=meta.topic_name, index=meta.token)
+
+# Edit the rwt matrix
+attached_rwt.iloc[0, 0] = 1000
+
+# Calculate pwt = norm(nwt + rwt)
+model.master.normalize_model(pwt=model.model_pwt, nwt=model.model_nwt, rwt=rwt_name)
+
+# Once again check pwt.iloc[0, 0].
+# If you didn't edit attached_rwt then it will be consistent with the original pwt, calculated by fit_offline
+# But if you did edit rwt matrix then it will be different  -- because it incorporates your custom regularization coefficients.
+pwt = model.get_phi(model_name=model.model_pwt) 
+print pwt.iloc[0, 0]
+```
